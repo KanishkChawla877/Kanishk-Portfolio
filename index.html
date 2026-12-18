@@ -591,6 +591,42 @@ footer span {
         animation-duration: .01ms !important;
     }
 }
+    
+/* CYBER SECURITY BACKGROUND */
+body {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 255, 170, 0.12), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0, 140, 255, 0.12), transparent 30%),
+        linear-gradient(135deg, #020611, #071426, #020611);
+    color: #eafcff;
+    background-attachment: fixed;
+}
+
+/* DIGITAL GRID */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 170, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NEON GLOW */
+section {
+    background-color: transparent;
+}
+
+.card, .project-card {
+    background: rgba(5, 20, 35, 0.82);
+    border: 1px solid rgba(0, 255, 170, 0.25);
+    box-shadow: 0 0 18px rgba(0, 255, 170, 0.07);
+    backdrop-filter: blur(8px);
+}
+
 </style>
 </head>
 
