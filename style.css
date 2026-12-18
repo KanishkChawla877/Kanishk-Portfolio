@@ -1,0 +1,370 @@
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #08111f;
+    --card: #101d2d;
+    --green: #22d3a5;
+    --cyan: #38bdf8;
+    --white: #f1f5f9;
+    --muted: #9aaabd;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.section {
+    padding: 100px 10%;
+    scroll-margin-top: 75px;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 10%;
+    background: rgba(8, 17, 31, 0.95);
+    border-bottom: 1px solid #203247;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.logo span,
+.section-title span {
+    color: var(--green);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--green);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: var(--green);
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(ellipse at 80% 45%, #123b3a 0%, transparent 45%);
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero h2 {
+    color: var(--cyan);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.primary {
+    background: var(--green);
+    color: #07151a;
+}
+
+.primary:hover {
+    background: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.secondary {
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.secondary:hover {
+    background: var(--green);
+    color: #07151a;
+}
+
+.social-links {
+    display: flex;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.social-links a:hover {
+    color: var(--green);
+}
+
+/* PROFILE PHOTO */
+.profile-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+.profile-frame {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    border: 3px solid var(--green);
+    padding: 8px;
+    box-shadow: 0 0 35px #22d3a533;
+    overflow: hidden;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.photo-button {
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.photo-button:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+/* SECTION HEADINGS */
+.section-title {
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+/* CARDS */
+.about-card,
+.info-card {
+    background: var(--card);
+    padding: 27px;
+    border: 1px solid #263a50;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.about-card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px #22d3a510;
+}
+
+.info-card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--muted);
+}
+
+.info-card span {
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+/* TOOLS */
+.tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tool-list span {
+    background: var(--card);
+    border: 1px solid #263a50;
+    padding: 12px 22px;
+    border-radius: 7px;
+    color: var(--green);
+    transition: 0.3s;
+}
+
+.tool-list span:hover {
+    background: var(--green);
+    color: var(--bg);
+}
+
+.project-number {
+    font-family: 'Space Mono', monospace;
+}
+
+.project-tag {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green) !important;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px 10%;
+    text-align: center;
+    border-top: 1px solid #203247;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 850px) {
+    .navbar {
+        padding: 16px 6%;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        flex-direction: column;
+        padding: 25px 8%;
+        gap: 18px;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-buttons,
+    .social-links {
+        justify-content: center;
+    }
+
+    .profile-frame {
+        width: 210px;
+        height: 210px;
+    }
+}
+
+@media (max-width: 550px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
