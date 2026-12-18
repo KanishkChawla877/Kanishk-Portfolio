@@ -4,14 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="Kanishk Chawla - Cyber Security Portfolio">
 <title>Kanishk Chawla | Cyber Security Portfolio</title>
-<meta name="description" content="Kanishk Chawla - BCA Student and Cyber Security Enthusiast">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --bg: #070d18;
+    --surface: #101b2b;
+    --surface2: #142438;
+    --green: #20e3ad;
+    --blue: #48b9ff;
+    --white: #f3f7fc;
+    --muted: #9aabc0;
+    --border: #26384d;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -20,119 +30,136 @@
 }
 
 body {
-    background: #081321;
-    color: #f1f5f9;
-    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
     line-height: 1.7;
 }
 
-:root {
-    --green: #20d3a5;
-    --blue: #38bdf8;
-    --muted: #a5b4c7;
-    --card: #101f31;
+a {
+    text-decoration: none;
 }
 
-/* NAVBAR */
+/* NAVIGATION */
 
 .navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
+    min-height: 76px;
+    padding: 15px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 6%;
-    background: rgba(8,19,33,0.96);
-    border-bottom: 1px solid #263548;
+    background: rgba(7,13,24,.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
 }
 
 .logo {
-    font-size: 30px;
+    color: var(--white);
+    font-size: 23px;
     font-weight: 800;
-    color: white;
-    text-decoration: none;
 }
 
 .logo span {
     color: var(--green);
 }
 
-.navbar nav {
+.nav-links {
     display: flex;
-    gap: 28px;
+    gap: 25px;
 }
 
-.navbar nav a {
+.nav-links a {
     color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
+    font-size: 13px;
+    transition: .3s;
 }
 
-.navbar nav a:hover {
+.nav-links a:hover {
     color: var(--green);
 }
 
 .menu-toggle {
     display: none;
-    background: none;
     color: white;
-    border: none;
+    background: none;
+    border: 0;
     font-size: 27px;
     cursor: pointer;
 }
 
-/* COMMON SECTIONS */
+/* COMMON */
 
 section {
-    display: block;
-    width: 100%;
-    padding: 100px 7%;
+    padding: 100px 8%;
     scroll-margin-top: 75px;
 }
 
 .eyebrow {
-    color: var(--green);
     font-family: 'Space Mono', monospace;
+    font-size: 12px;
     letter-spacing: 3px;
-    font-size: 13px;
-    margin-bottom: 18px;
+    color: var(--green);
+    margin-bottom: 16px;
 }
 
-.section-title {
-    font-size: 38px;
+.heading {
+    font-size: clamp(30px, 5vw, 45px);
     margin-bottom: 35px;
+    line-height: 1.2;
 }
 
-.section-title span {
+.heading span {
     color: var(--green);
 }
 
-.section-description {
+.muted {
     color: var(--muted);
-    max-width: 700px;
 }
 
-/* HOME */
+/* HERO */
 
 .hero {
-    min-height: 620px;
+    min-height: 690px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 60px;
+    gap: 55px;
     background:
-        radial-gradient(ellipse at 80% 50%, rgba(20,211,165,0.12), transparent 45%);
+        radial-gradient(circle at 80% 45%, rgba(32,227,173,.12), transparent 32%),
+        radial-gradient(circle at 15% 80%, rgba(72,185,255,.08), transparent 30%);
 }
 
-.hero-text {
+.hero-content {
     flex: 1;
 }
 
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #245b4d;
+    color: var(--green);
+    border-radius: 30px;
+    padding: 7px 14px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
 .hero h1 {
-    font-size: clamp(42px, 6vw, 76px);
-    line-height: 1.15;
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.12;
     margin-bottom: 20px;
 }
 
@@ -141,222 +168,350 @@ section {
 }
 
 .hero h2 {
+    font-size: clamp(19px, 3vw, 26px);
     color: var(--blue);
-    font-size: 27px;
     margin-bottom: 20px;
 }
 
 .hero-description {
     color: var(--muted);
-    font-size: 17px;
-    max-width: 650px;
+    max-width: 600px;
     margin-bottom: 30px;
 }
 
-.typing-text {
-    color: var(--blue);
+.typing {
+    border-right: 2px solid var(--green);
+    padding-right: 5px;
 }
 
-.cursor {
-    color: var(--green);
-    animation: blink 0.8s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-/* BUTTONS */
-
-.hero-buttons {
+.buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    margin-bottom: 32px;
+    gap: 14px;
+    margin-bottom: 30px;
 }
 
 .btn {
     display: inline-block;
-    padding: 13px 25px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
 }
 
-.primary {
+.btn-primary {
     background: var(--green);
-    color: #071321;
+    color: #06131a;
 }
 
-.secondary {
-    border: 1px solid var(--green);
+.btn-outline {
     color: var(--green);
+    border: 1px solid var(--green);
 }
 
 .btn:hover {
     transform: translateY(-4px);
 }
 
-.social-links {
+.socials {
     display: flex;
     gap: 25px;
 }
 
-.social-links a {
+.socials a {
     color: var(--muted);
-    text-decoration: none;
+    font-size: 14px;
 }
 
-.social-links a:hover {
+.socials a:hover {
     color: var(--green);
 }
 
-/* PROFILE PHOTO */
+/* PROFILE */
 
 .profile-area {
-    flex: 0 0 330px;
+    width: 340px;
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
 }
 
 .profile-frame {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    padding: 7px;
-    border: 3px solid var(--green);
-    box-shadow: 0 0 35px rgba(32,211,165,0.2);
+    width: 310px;
+    height: 370px;
+    padding: 8px;
+    border: 2px solid var(--green);
+    border-radius: 150px 150px 35px 35px;
+    background: var(--surface);
+    box-shadow: 0 0 45px rgba(32,227,173,.14);
     overflow: hidden;
 }
 
 .profile-frame img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 145px 145px 28px 28px;
 }
 
 /* ABOUT */
 
-.about-card {
-    background: var(--card);
-    border: 1px solid #263548;
-    border-radius: 14px;
-    padding: 35px;
-    max-width: 900px;
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
 }
 
-.about-card p {
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.panel:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.panel p {
     color: var(--muted);
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+}
+
+.panel h3 {
+    color: var(--green);
+    margin-bottom: 12px;
 }
 
 /* EDUCATION */
 
-.info-card {
-    background: var(--card);
-    border: 1px solid #263548;
-    border-radius: 14px;
-    padding: 28px;
-    transition: 0.3s;
+.education-card {
+    position: relative;
+    max-width: 850px;
+    border-left: 3px solid var(--green);
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 0 14px 14px 0;
 }
 
-.info-card:hover {
+.education-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+}
+
+.education-card .tag {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 13px;
+    color: var(--green);
+    background: #12332f;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* SKILLS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.skill-card:hover {
     transform: translateY(-6px);
     border-color: var(--green);
 }
 
-.info-card h3 {
+.skill-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.skill-card h3 {
     color: var(--green);
-    font-size: 20px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
-.info-card p {
+.skill-card p {
     color: var(--muted);
-}
-
-.info-card span {
-    display: inline-block;
-    margin-top: 12px;
-    color: var(--blue);
-}
-
-/* GRID */
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    font-size: 14px;
 }
 
 /* TOOLS */
 
-.tool-list {
+.tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
 }
 
-.tool-list span {
-    background: var(--card);
-    border: 1px solid #263548;
+.tools span {
+    background: var(--surface2);
     color: var(--green);
-    border-radius: 8px;
-    padding: 12px 22px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px 19px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.tools span:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
 }
 
 /* PROJECTS */
 
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+}
+
 .project-number {
-    color: var(--blue) !important;
+    color: var(--blue);
     font-family: 'Space Mono', monospace;
     font-size: 12px;
 }
 
+.project-card h3 {
+    margin: 15px 0;
+    color: var(--green);
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
 .project-tag {
-    color: var(--green) !important;
+    display: inline-block;
+    color: var(--green);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* LEARNING JOURNEY */
+
+.timeline {
+    max-width: 850px;
+    border-left: 2px solid var(--green);
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 35px 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 7px;
+    height: 12px;
+    width: 12px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+}
+
+.timeline-item h3 {
+    color: var(--green);
+    margin-bottom: 6px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+}
+
+/* CERTIFICATES */
+
+.certificate-box {
+    max-width: 850px;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px dashed #3c566d;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.certificate-box h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.certificate-box p {
+    color: var(--muted);
 }
 
 /* CONTACT */
 
-.contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.contact-box {
+    max-width: 850px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 14px;
 }
 
-.contact-links a {
-    color: var(--green);
-    text-decoration: none;
+.contact-row {
+    margin: 17px 0;
+    color: var(--muted);
     overflow-wrap: anywhere;
 }
 
-.contact-links a:hover {
+.contact-row a {
+    color: var(--green);
+}
+
+.contact-row a:hover {
     color: var(--blue);
 }
 
 /* FOOTER */
 
 footer {
-    padding: 30px 7%;
     text-align: center;
-    background: #060e19;
-    border-top: 1px solid #263548;
+    padding: 35px 7%;
+    background: #040913;
+    border-top: 1px solid var(--border);
     color: var(--muted);
 }
 
-footer p {
-    margin: 5px;
+footer span {
+    color: var(--green);
 }
 
-/* SCROLL ANIMATION */
+/* REVEAL ANIMATION */
 
 .reveal {
     opacity: 0;
     transform: translateY(35px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: .8s ease;
 }
 
 .reveal.visible {
@@ -364,80 +519,76 @@ footer p {
     transform: translateY(0);
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
-@media (max-width: 850px) {
-
-    .navbar {
-        padding: 15px 5%;
-    }
-
+@media(max-width: 850px) {
     .menu-toggle {
         display: block;
     }
 
-    .navbar nav {
+    .nav-links {
         display: none;
         position: absolute;
-        top: 100%;
+        top: 76px;
         left: 0;
         width: 100%;
-        padding: 20px;
-        background: #101f31;
+        padding: 25px;
+        background: var(--surface);
         flex-direction: column;
         gap: 18px;
     }
 
-    .navbar nav.active {
+    .nav-links.active {
         display: flex;
     }
 
     .hero {
         flex-direction: column-reverse;
         text-align: center;
-        padding: 65px 6%;
+        padding-top: 65px;
     }
 
     .profile-area {
-        flex-basis: auto;
+        width: 100%;
     }
 
     .profile-frame {
-        width: 230px;
-        height: 230px;
+        width: 245px;
+        height: 290px;
     }
 
-    .hero-buttons,
-    .social-links {
+    .buttons, .socials {
         justify-content: center;
     }
 
-    section {
-        padding: 70px 6%;
-    }
-
-    .section-title {
-        font-size: 30px;
-    }
-
-    .card-grid {
+    .about-layout {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 420px) {
+@media(max-width: 550px) {
+    section {
+        padding: 75px 6%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
     .hero h1 {
-        font-size: 40px;
+        font-size: 43px;
     }
 
-    .profile-frame {
-        width: 200px;
-        height: 200px;
+    .panel, .project-card {
+        padding: 23px;
     }
+}
 
-    .about-card,
-    .info-card {
-        padding: 22px;
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
     }
 }
 </style>
@@ -445,119 +596,129 @@ footer p {
 
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVIGATION -->
 <header class="navbar">
-
     <a href="#home" class="logo">Kanishk Portfolio<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
         ☰
     </button>
 
-    <nav id="navMenu">
+    <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#certifications">Certificates</a>
+        <a href="#journey">Journey</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
     </nav>
-
 </header>
 
 <main>
 
-<!-- HOME -->
-<section id="home" class="hero">
+<!-- HERO -->
+<section class="hero" id="home">
 
-    <div class="hero-text">
+    <div class="hero-content">
 
-        <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
+        <div class="status">
+            <span class="status-dot"></span>
+            MY CYBER SECURITY JOURNEY
+        </div>
+
+        <p class="eyebrow">HELLO, WELCOME TO MY PORTFOLIO</p>
 
         <h1>
-            Hi, I'm <span>Kanishk Chawla</span>
+            I'm <span>Kanishk Chawla</span>
         </h1>
 
         <h2>
-            <span class="typing-text" id="typingText">
-                Cyber Security Enthusiast
-            </span><span class="cursor">|</span>
+            <span class="typing" id="typing">Cyber Security Enthusiast</span>
         </h2>
 
         <p class="hero-description">
-            Exploring Cyber Security, Networking and Ethical Hacking.
-            Passionate about learning how to protect the digital world.
+            I'm a BCA student passionate about Cyber Security,
+            Networking and Technology. I enjoy exploring new
+            technologies and developing my technical knowledge.
         </p>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn primary">Explore Projects</a>
-            <a href="#contact" class="btn secondary">Contact Me</a>
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
         </div>
 
-        <div class="social-links">
+        <div class="socials">
             <a href="https://github.com/KanishkChawla877"
-               target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-            </a>
+               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 
             <a href="https://www.linkedin.com/in/kanishk-chawla-b37898321/"
-               target="_blank" rel="noopener noreferrer">
-                LinkedIn ↗
-            </a>
+               target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
 
     </div>
 
-   <div class="profile-area">
-    <div class="profile-frame">
-        <img src="./Profile.jpg"
-             alt="Kanishk Chawla">
+    <div class="profile-area">
+        <div class="profile-frame">
+            <img src="./Profile.jpg" alt="Kanishk Chawla">
+        </div>
     </div>
-</div>
 
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="reveal">
 
-    <p class="eyebrow">GET TO KNOW ME</p>
+    <p class="eyebrow">01 / INTRODUCTION</p>
+    <h2 class="heading">About <span>Me</span></h2>
 
-    <h2 class="section-title">
-        About <span>Me</span>
-    </h2>
+    <div class="about-layout">
 
-    <div class="about-card">
-        <p>
-            Hello! I'm Kanishk Chawla, a BCA student interested in
-            Cyber Security and Information Technology.
-        </p>
+        <div class="panel">
+            <h3>Who Am I?</h3>
+            <p>
+                Hello! I'm Kanishk Chawla, a Bachelor of Computer
+                Applications student with an interest in Cyber Security
+                and Information Technology.
+            </p>
+            <p>
+                I am exploring computer networks, Linux, information
+                security and ethical hacking.
+            </p>
+        </div>
 
-        <p>
-            I enjoy learning about computer networks, Linux,
-            information security and ethical hacking. My goal is
-            to improve my technical knowledge and develop
-            practical cybersecurity skills.
-        </p>
+        <div class="panel">
+            <h3>My Goal</h3>
+            <p>
+                My goal is to improve my technical knowledge,
+                build practical projects and understand how
+                digital systems can be protected.
+            </p>
+            <p>
+                I believe in continuous learning and practical experience.
+            </p>
+        </div>
+
     </div>
-
 </section>
 
 <!-- EDUCATION -->
 <section id="education" class="reveal">
 
-    <p class="eyebrow">MY ACADEMIC JOURNEY</p>
+    <p class="eyebrow">02 / ACADEMICS</p>
+    <h2 class="heading">My <span>Education</span></h2>
 
-    <h2 class="section-title">Education</h2>
+    <div class="education-card">
+        <p class="eyebrow">UNDERGRADUATE</p>
 
-    <div class="info-card">
         <h3>Bachelor of Computer Applications (BCA)</h3>
 
         <p>
             Institute of Innovation in Technology and Management
         </p>
 
-        <span>Currently Pursuing</span>
+        <span class="tag">Currently Pursuing</span>
     </div>
 
 </section>
@@ -565,32 +726,33 @@ footer p {
 <!-- SKILLS -->
 <section id="skills" class="reveal">
 
-    <p class="eyebrow">WHAT I AM LEARNING</p>
+    <p class="eyebrow">03 / WHAT I LEARN</p>
+    <h2 class="heading">Technical <span>Skills</span></h2>
 
-    <h2 class="section-title">
-        Technical <span>Skills</span>
-    </h2>
+    <div class="grid">
 
-    <div class="card-grid">
-
-        <div class="info-card">
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
             <h3>Networking</h3>
-            <p>TCP/IP, DNS, OSI Model and Subnetting</p>
+            <p>TCP/IP, DNS, OSI Model and Subnetting.</p>
         </div>
 
-        <div class="info-card">
+        <div class="skill-card">
+            <div class="skill-icon">🐧</div>
             <h3>Linux</h3>
-            <p>Linux commands and system fundamentals</p>
+            <p>Linux commands and system fundamentals.</p>
         </div>
 
-        <div class="info-card">
+        <div class="skill-card">
+            <div class="skill-icon">🔐</div>
             <h3>Cyber Security</h3>
-            <p>Security fundamentals and awareness</p>
+            <p>Security fundamentals and awareness.</p>
         </div>
 
-        <div class="info-card">
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
             <h3>Programming</h3>
-            <p>Python, HTML, CSS and JavaScript</p>
+            <p>Python, HTML, CSS and JavaScript.</p>
         </div>
 
     </div>
@@ -600,11 +762,10 @@ footer p {
 <!-- TOOLS -->
 <section id="tools" class="reveal">
 
-    <p class="eyebrow">MY TECH STACK</p>
+    <p class="eyebrow">04 / MY TECH STACK</p>
+    <h2 class="heading">Tools & <span>Technologies</span></h2>
 
-    <h2 class="section-title">Tools & Technologies</h2>
-
-    <div class="tool-list">
+    <div class="tools">
         <span>Linux</span>
         <span>Wireshark</span>
         <span>Nmap</span>
@@ -618,37 +779,28 @@ footer p {
 <!-- PROJECTS -->
 <section id="projects" class="reveal">
 
-    <p class="eyebrow">WHAT I HAVE BUILT</p>
+    <p class="eyebrow">05 / WHAT I HAVE BUILT</p>
+    <h2 class="heading">Featured <span>Projects</span></h2>
 
-    <h2 class="section-title">
-        My <span>Projects</span>
-    </h2>
+    <div class="grid">
 
-    <div class="card-grid">
-
-        <div class="info-card">
-            <span class="project-number">01 / PROJECT</span>
-
+        <div class="project-card">
+            <span class="project-number">PROJECT 01</span>
             <h3>Password Security Adviser</h3>
-
             <p>
                 A project focused on understanding password
                 strength and improving password security awareness.
             </p>
-
             <span class="project-tag">Python · Security</span>
         </div>
 
-        <div class="info-card">
-            <span class="project-number">02 / PROJECT</span>
-
+        <div class="project-card">
+            <span class="project-number">PROJECT 02</span>
             <h3>Cyber Security Portfolio</h3>
-
             <p>
-                My personal website to showcase my skills,
-                education and cybersecurity journey.
+                My personal portfolio website showcasing my
+                education, skills, projects and learning journey.
             </p>
-
             <span class="project-tag">HTML · CSS · JavaScript</span>
         </div>
 
@@ -656,19 +808,49 @@ footer p {
 
 </section>
 
+<!-- LEARNING JOURNEY -->
+<section id="journey" class="reveal">
+
+    <p class="eyebrow">06 / MY PROGRESS</p>
+    <h2 class="heading">Learning <span>Journey</span></h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Computer Fundamentals</h3>
+            <p>Building understanding of computer systems and technology.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Networking</h3>
+            <p>Learning TCP/IP, OSI Model, DNS and subnetting.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Linux & Security</h3>
+            <p>Exploring Linux commands and cybersecurity fundamentals.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Practical Projects</h3>
+            <p>Applying knowledge through personal technical projects.</p>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- CERTIFICATES -->
-<section id="certifications" class="reveal">
+<section id="certificates" class="reveal">
 
-    <p class="eyebrow">MY LEARNING JOURNEY</p>
+    <p class="eyebrow">07 / ACHIEVEMENTS</p>
+    <h2 class="heading">My <span>Certificates</span></h2>
 
-    <h2 class="section-title">Certifications</h2>
-
-    <div class="info-card">
+    <div class="certificate-box">
         <h3>Certificates Coming Soon</h3>
-
         <p>
-            My completed courses and certificates will be
-            displayed here.
+            My completed courses and certificates
+            will be displayed here as I earn them.
         </p>
     </div>
 
@@ -677,36 +859,36 @@ footer p {
 <!-- CONTACT -->
 <section id="contact" class="reveal">
 
-    <p class="eyebrow">LET'S CONNECT</p>
+    <p class="eyebrow">08 / LET'S CONNECT</p>
+    <h2 class="heading">Get In <span>Touch</span></h2>
 
-    <h2 class="section-title">
-        Contact <span>Me</span>
-    </h2>
+    <div class="contact-box">
 
-    <div class="about-card contact-links">
-
-        <p>Interested in connecting or discussing technology?</p>
-
-        <p>
-            Phone:
-            <a href="tel:9315540567">9315540567</a>
+        <p class="muted">
+            Interested in connecting or discussing technology?
+            Feel free to reach out.
         </p>
 
-        <p>
+        <div class="contact-row">
+            Phone:
+            <a href="tel:9315540567">9315540567</a>
+        </div>
+
+        <div class="contact-row">
             LinkedIn:
             <a href="https://www.linkedin.com/in/kanishk-chawla-b37898321/"
                target="_blank" rel="noopener noreferrer">
                 linkedin.com/in/kanishk-chawla-b37898321/ ↗
             </a>
-        </p>
+        </div>
 
-        <p>
+        <div class="contact-row">
             GitHub:
             <a href="https://github.com/KanishkChawla877"
                target="_blank" rel="noopener noreferrer">
                 github.com/KanishkChawla877 ↗
             </a>
-        </p>
+        </div>
 
     </div>
 
@@ -716,73 +898,62 @@ footer p {
 
 <!-- FOOTER -->
 <footer>
-
-    <p>
-        © <span id="year"></span> Kanishk Chawla.
-        All Rights Reserved.
-    </p>
-
+    <p>© <span id="year"></span> <span>Kanishk Chawla</span>. All Rights Reserved.</p>
     <p>Learning Today. Securing Tomorrow.</p>
-
 </footer>
 
 <script>
 
-// MOBILE MENU
+// MOBILE NAVIGATION
 const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
+    navLinks.classList.toggle("active");
 });
 
-document.querySelectorAll("#navMenu a").forEach(link => {
+document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", () => {
-        navMenu.classList.remove("active");
+        navLinks.classList.remove("active");
     });
 });
 
-// TYPING SLIDESHOW
-const titles = [
+// TYPING ANIMATION
+const words = [
     "Cyber Security Enthusiast",
     "Networking Learner",
-    "Ethical Hacking Explorer",
-    "Technology Enthusiast"
+    "Technology Enthusiast",
+    "Ethical Hacking Explorer"
 ];
 
-const typingText = document.getElementById("typingText");
-
-let titleIndex = 0;
-let characterIndex = 0;
+const typing = document.getElementById("typing");
+let wordIndex = 0;
+let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
-    const currentTitle = titles[titleIndex];
+    const word = words[wordIndex];
 
     if (!deleting) {
-        typingText.textContent =
-            currentTitle.substring(0, characterIndex + 1);
+        typing.textContent = word.substring(0, charIndex + 1);
+        charIndex++;
 
-        characterIndex++;
-
-        if (characterIndex === currentTitle.length) {
+        if (charIndex === word.length) {
             deleting = true;
-            setTimeout(typeEffect, 1400);
+            setTimeout(typeEffect, 1500);
             return;
         }
     } else {
-        typingText.textContent =
-            currentTitle.substring(0, characterIndex - 1);
+        typing.textContent = word.substring(0, charIndex - 1);
+        charIndex--;
 
-        characterIndex--;
-
-        if (characterIndex === 0) {
+        if (charIndex === 0) {
             deleting = false;
-            titleIndex = (titleIndex + 1) % titles.length;
+            wordIndex = (wordIndex + 1) % words.length;
         }
     }
 
-    setTimeout(typeEffect, deleting ? 45 : 90);
+    setTimeout(typeEffect, deleting ? 45 : 85);
 }
 
 typeEffect();
@@ -795,15 +966,13 @@ const observer = new IntersectionObserver((entries) => {
             observer.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(section => {
     observer.observe(section);
 });
 
-// CURRENT YEAR
+// FOOTER YEAR
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
