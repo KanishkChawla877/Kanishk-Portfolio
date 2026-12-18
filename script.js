@@ -17,6 +17,7 @@ document.querySelectorAll("#navMenu a").forEach(link => {
 // PROFILE PHOTO PREVIEW
 const photoInput = document.getElementById("photoInput");
 const profileImage = document.getElementById("profileImage");
+const photoButton = document.getElementById("photoButton");
 
 photoInput.addEventListener("change", function () {
     const file = this.files[0];
@@ -24,14 +25,19 @@ photoInput.addEventListener("change", function () {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-        alert("Please select an image file.");
+        alert("Please select a valid image.");
         return;
     }
 
     const imageURL = URL.createObjectURL(file);
+
     profileImage.src = imageURL;
+
+    // Hide button after photo selection
+    photoButton.style.display = "none";
 });
 
 // AUTOMATIC CURRENT YEAR
 document.getElementById("year").textContent =
     new Date().getFullYear();
+
