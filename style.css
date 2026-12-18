@@ -368,3 +368,23 @@ footer {
         font-size: 29px;
     }
 }
+/* SCROLL REVEAL ANIMATION */
+
+.section {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PROJECT CARD ANIMATION */
+
+.info-card {
+    transition: transform 0.4s ease,
+                border-color 0.4s ease;
+}
